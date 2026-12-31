@@ -13,8 +13,10 @@ description: Nitro server routes, BFF proxies, validation, uploads, and safe err
 
 ## Project notes
 
-- `produtor-www`: browser talks only to same-origin `/promoter/*`. Fail if `NUXT_PUBLIC_API_ORIGIN` is missing. Simulator files stay in `server/assets/simulador/`.
-- Same-origin mutation checks must accept the public host behind CloudFront/Amplify, not only the internal host.
+- Keep browser calls on the same-origin BFF routes the app already exposes.
+- Fail closed when a required private API origin or secret is missing.
+- Keep protected non-public assets out of `public/`.
+- Same-origin mutation checks must accept the public host behind the CDN or host, not only the internal host.
 - Avoid catch-all open proxies.
 
 Read `reference.md` for handler examples.

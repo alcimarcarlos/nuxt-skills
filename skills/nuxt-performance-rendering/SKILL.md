@@ -11,4 +11,4 @@ description: Nuxt rendering performance, routeRules, payload size, and lazy load
 4. Keep `useAsyncData` payloads small. Do not ship unused API fields.
 5. Match the hosting mode: Node, Amplify adapter, or static generate.
 
-`produtor-www` runs on Amplify with a Nitro preset. Preserve that preset when changing Nuxt config.
+Preserve the Nitro preset the app already uses for its host.

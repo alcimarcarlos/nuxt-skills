@@ -11,4 +11,4 @@ description: Delivery contract for new Nuxt screens, composables, and Nitro rout
 4. Add a focused test when the project already has Vitest or `@nuxt/test-utils`.
 5. Run typecheck and the existing test script.
 
-Follow the target app. `produtor-www` must keep parity with the producer app and use `promoter` in code.
+Follow the target app. Keep names and flows consistent with the backend contract already in the repo.

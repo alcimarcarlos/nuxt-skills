@@ -18,12 +18,11 @@
 ### Convenção de envs (exemplo)
 
 ```bash
-EVENYX_API_BASE_URL="https://api.evenyx.io/v1"
-EVENYX_API_V2_BASE_URL="https://api.evenyx.io/v2"
+API_BASE_URL="https://api.example.com/v1"
+API_V2_BASE_URL="https://api.example.com/v2"
 
-MERCHANT_EVENYX_BEARER_TOKEN="..."
-MERCHANT_ACESSOTICKET_BEARER_TOKEN="..."
-MERCHANT_SIGPASS_BEARER_TOKEN="..."
+MERCHANT_PRIMARY_BEARER_TOKEN="..."
+MERCHANT_SECONDARY_BEARER_TOKEN="..."
 MERCHANT_SANDBOX_BEARER_TOKEN="..."
 ```
 

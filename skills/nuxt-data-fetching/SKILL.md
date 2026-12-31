@@ -11,4 +11,4 @@ description: Nuxt data fetching with useAsyncData, useFetch, stable keys, and SS
 4. Do not refetch the same payload in parent and child without a shared key.
 5. Keep secrets on the server. Browser calls go to same-origin BFF routes when required.
 
-Evenyx `www` and `produtor-www` talk to Laravel APIs through Nuxt server routes. MixPag `src/www` is Nuxt 3 with i18n.
+When the browser must not see API tokens, load Laravel data through Nuxt server routes.

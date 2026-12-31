@@ -18,7 +18,7 @@ Canonical skills live in `skills/<name>/SKILL.md`. `.cursor/skills/` contains al
 - Headers, secrets, LGPD, logs: `nuxt-security`
 - Amplify Hosting or Gen 2: skills from `nuxt-amplify-skills`
 
-Do not assume Cognito. Evenyx `produtor-www` is Amplify Hosting plus a Laravel BFF.
+Do not assume Cognito. Detect Amplify Hosting versus Gen 2 from the app config.
 
 ## Validation
 

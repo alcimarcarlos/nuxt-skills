@@ -3,7 +3,7 @@
 ### Checklist “copiar e colar”
 
 - **Tenant resolution**
-  - Allowlist (ex: `evenyx`, `acessoticket`, `sigpass`)
+  - Allowlist of tenant keys already configured by the app
   - Tratamento de ambientes (`sandbox`, `staging`)
 
 - **Config**

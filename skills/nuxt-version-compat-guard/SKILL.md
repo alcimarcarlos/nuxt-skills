@@ -11,4 +11,4 @@ description: Nuxt 3 to 4 compatibility checks for directories, composables, and 
 4. Await Nuxt hooks. Do not rely on hook promise helpers.
 5. Keep Vite config compatible with the installed Nuxt major.
 
-Evenyx still has Nuxt 3 (`evenyx-www`) and Nuxt 4 (`www`, `produtor-www`). Match the app you are in.
+Match the Nuxt major version already installed in the app you are changing.

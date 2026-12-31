@@ -7,8 +7,8 @@ description: Nuxt 3 and 4 app structure, runtimeConfig, composables, and SSR-saf
 
 Detect the installed `nuxt` version and directory layout first.
 
-- Nuxt 4 (`evenyx.io/www`, `produtor-www`, `fila/www`, FilaPass apps): source lives in `app/`.
-- Nuxt 3 (`evenyx-www`, MixPag `src/www`): `pages/` may still sit at the project root.
+- Nuxt 4: source usually lives in `app/`.
+- Nuxt 3: `pages/` may still sit at the project root.
 
 ## Workflow
 
@@ -21,7 +21,7 @@ Detect the installed `nuxt` version and directory layout first.
 ## Defaults
 
 - Follow the repo's Nuxt UI, Pinia, and Tailwind versions. Do not add modules the app does not use.
-- Call same-origin BFF routes when the browser must not see API tokens (`produtor-www` `/promoter/*`).
+- Call same-origin BFF routes when the browser must not see API tokens.
 - Cover loading, empty, error, and success on new screens.
 - Prefer Nuxt 4 `app/` layout for new files in Nuxt 4 apps.
 
