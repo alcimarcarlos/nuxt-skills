@@ -1,67 +1,25 @@
-# Nuxt Skills Agent Instructions
+# Nuxt Skills
 
-Use este arquivo como orientação operacional para Cursor, Codex, Claude Code e GitHub Copilot.
+Canonical skills live in `skills/<name>/SKILL.md`. `.cursor/skills/` contains aliases only.
 
-## Princípios
+## How to work
 
-- **Minimal Diff Mandate**: Prefira diffs pontuais e contíguos sobre substituições completas de arquivos. Nunca remova ou altere comentários, docstrings ou tipos alheios à tarefa. Preserve o código existente.
-- Use a menor skill aplicável em `skills/<skill-name>/SKILL.md`.
-- Trate `skills/` como fonte canônica; `.cursor/skills/` contém apenas aliases.
-- Leia `reference.md` somente quando a skill pedir ou quando a tarefa exigir detalhe adicional.
-- Inspecione as convenções do projeto alvo antes de criar novos padrões.
-- Prefira linguagem e passos agnósticos de ferramenta.
-- Preserve segurança, validação, testes e performance como critérios explícitos de entrega.
+- Detect Nuxt 3 vs 4 and whether source lives in `app/` or the repo root.
+- Load the smallest matching skill. Read `reference.md` only when needed.
+- Follow local modules: Nuxt UI, Pinia, Tailwind, `nuxt-security`.
+- Keep diffs small.
 
-## Stack Coberta
+## Skill routing
 
-- Nuxt 3
-- Nuxt 4
-- Nuxt 5
-- Vue
-- Nitro
-- TypeScript
-- AWS Amplify Gen 2
+- General Nuxt work: `nuxt-core`
+- Data loading: `nuxt-data-fetching`
+- BFF / `server/`: `nuxt-server-api-nitro`
+- Login/session: `nuxt-auth-session`
+- Headers, secrets, LGPD, logs: `nuxt-security`
+- Amplify Hosting or Gen 2: skills from `nuxt-amplify-skills`
 
-## Ordem de Decisão
+Do not assume Cognito. Evenyx `produtor-www` is Amplify Hosting plus a Laravel BFF.
 
-1. Identifique o domínio real da tarefa e as dependências já presentes no projeto alvo.
-2. Adote `nuxt-code-generation-contract` para padronizar estrutura de arquivos, tipos, estados SSR e testes.
-3. Escolha a skill principal mais específica.
-4. Use `nuxt-version-compat-guard` como baseline quando houver migrações ou cruzamento de versões.
-5. Adicione skills complementares só quando houver risco real de segurança, dados, UX, performance ou testes.
-6. Antes de editar, leia arquivos vizinhos e padrões existentes.
-7. Ao finalizar, reporte validações executadas e pendências.
+## Validation
 
-## Qualidade Mínima
-
-- Confirme a versão real do Nuxt antes de escolher skills por versão.
-- Use a menor skill aplicável e adicione nuxt-version-compat-guard para migrações ou compatibilidade.
-- Use as skills Amplify apenas quando o projeto realmente usa Amplify Gen 2.
-- Código deve seguir padrões locais do projeto alvo.
-- Mudanças devem ser pequenas, verificáveis e fáceis de revisar.
-- Não introduza frameworks, bibliotecas ou serviços opcionais só porque uma skill existe.
-
-## Comandos de Validação
-
-Use o menor conjunto que existir no projeto alvo:
-
-- `npm run build`
-- `npm run typecheck`
-- `npm test`
-- `npm run lint`
-- `nuxi typecheck`
-
-## Compatibilidade por Agente
-
-- Cursor: use `.cursor/rules/skills.mdc` e `.cursor/skills/<skill-name>`.
-- Codex: use `skills/<skill-name>/SKILL.md` ou instale em `$CODEX_HOME/skills`.
-- Claude Code: comece por `CLAUDE.md` e depois pela skill específica.
-- GitHub Copilot: mantenha `.github/copilot-instructions.md` curto e apontando para este arquivo.
-
-## Formato de Resposta Recomendado
-
-1. Objetivo
-2. Arquivos alterados
-3. Decisões de implementação
-4. Testes e validação
-5. Riscos, suposições e pendências
+Run existing `typecheck`, `test`, and `build` scripts.

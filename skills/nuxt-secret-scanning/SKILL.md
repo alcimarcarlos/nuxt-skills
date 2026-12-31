@@ -1,31 +1,8 @@
 ---
 name: nuxt-secret-scanning
-description: "Secret scanning in Nuxt: prevents leaked API keys, trufflehog/gitleaks rules, runtimeConfig audit. Trigger on secret safety."
-license: UNLICENSED
+description: Scan Nuxt apps for leaked keys and unsafe public config. Use when auditing secrets or finishing config changes.
 ---
 
-# Nuxt Secret Scanning & Hygiene
+# Nuxt Secret Scanning
 
-## Workflow (Predict → Prevent → Correct)
-
-1. **Predict**
-   - Buscar por `Bearer `, `apiKey`, `recaptcha`, `token`, `secret`, `Authorization:` no repo.
-   - Auditar `nuxt.config.*` e `app/**` (client) com prioridade.
-2. **Prevent**
-   - Padrão: segredos só via `runtimeConfig` privado.
-   - CI: secret scanning em PR + schedule.
-   - Pre-commit: bloquear commits com segredos.
-3. **Correct**
-   - Rotacionar tokens vazados.
-   - Remover do histórico se necessário (política do time).
-   - Adicionar regressão: teste/checagem que falha se `runtimeConfig.public` contiver chaves proibidas.
-
-## Mandatory Requirements
-
-- Nunca versionar `.env`.
-- Nunca colocar bearer tokens em `runtimeConfig.public` ou em `app/**`.
-- Rotacionar qualquer token encontrado no git.
-
-## Reference
-
-Leia `reference.md` para comandos e templates.
+Check `runtimeConfig.public`, client bundles, and committed env files for tokens and keys. Fail the change if a secret would ship to the browser.

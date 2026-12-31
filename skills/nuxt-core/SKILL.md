@@ -1,33 +1,30 @@
 ---
 name: nuxt-core
-description: "Nuxt 3/4/5 core patterns: directory conventions (app/ vs root), runtimeConfig, composables. Trigger on general Nuxt tasks."
-license: UNLICENSED
+description: Nuxt 3 and 4 app structure, runtimeConfig, composables, and SSR-safe state. Use when changing general Nuxt pages, layouts, config, or composables.
 ---
 
 # Nuxt Core
 
+Detect the installed `nuxt` version and directory layout first.
+
+- Nuxt 4 (`evenyx.io/www`, `produtor-www`, `fila/www`, FilaPass apps): source lives in `app/`.
+- Nuxt 3 (`evenyx-www`, MixPag `src/www`): `pages/` may still sit at the project root.
+
 ## Workflow
 
-1. Identifique versão do Nuxt, modo de renderização (SSR/SSG/híbrido) e hosting (Node, serverless, edge).
-2. Localize `nuxt.config.*`, `app.vue`, `server/`, `plugins/`, `middleware/`, `composables/`, `pages/`.
-3. Defina a fronteira do feature (UI, data, server/api, auth) e aplique convenções do repo.
-4. Escolha o padrão de dados: `useAsyncData`/`useFetch` (SSR-friendly) + server routes quando necessário.
-5. Garanta estados previsíveis (loading/success/empty/error) e isolamento SSR (sem singletons mutáveis por request).
+1. Read `nuxt.config.*`, `package.json`, and neighboring pages/composables.
+2. Keep pages as composition. Put reusable logic in composables.
+3. Use `runtimeConfig` for secrets. Public config is client-visible.
+4. Use `useState` for SSR-shared state. Do not keep mutable module singletons.
+5. Validate with the scripts that exist: `typecheck`, `test`, `build`.
 
 ## Defaults
 
-- Prefira **Nuxt 3 conventions**: `pages/` para rotas, `composables/` para hooks, `server/api` para endpoints, `plugins/` para integrações.
-- Use `runtimeConfig` para segredos e chaves; nunca embedar segredo em `public`.
-- Centralize acesso a API externa em `server/api` (BFF) quando precisar ocultar tokens, normalizar payloads, ou aplicar rate limit.
-- Prefira `useState` para state compartilhado entre componentes em SSR; evite `ref()` global fora de funções.
-- Mantenha `middleware/` leve; nada de operações pesadas ou I/O desnecessário.
+- Follow the repo's Nuxt UI, Pinia, and Tailwind versions. Do not add modules the app does not use.
+- Call same-origin BFF routes when the browser must not see API tokens (`produtor-www` `/promoter/*`).
+- Cover loading, empty, error, and success on new screens.
+- Prefer Nuxt 4 `app/` layout for new files in Nuxt 4 apps.
 
-## Anti-patterns (não fazer)
+## More
 
-- Guardar token em `localStorage` como padrão.
-- Criar “service singletons” com cache mutável em nível de módulo (risco de vazamento cross-request em SSR).
-- Colocar regras de negócio no componente de página quando a lógica é reutilizável/testável em `composables/` ou camada server.
-
-## Reference
-
-Leia `reference.md` para checklists e exemplos.
+Read `reference.md` only for layout or runtimeConfig details.

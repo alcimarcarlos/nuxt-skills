@@ -1,40 +1,17 @@
 ---
 name: nuxt-security
-description: "OWASP hardening in Nuxt: CSP headers, secure cookies, SSR state isolation, CORS, rate limits. Trigger on security audits."
-license: UNLICENSED
+description: Nuxt security headers, secrets, logging redaction, uploads, and LGPD-minded data handling. Use when hardening SSR apps, runtimeConfig, or server routes.
 ---
 
-# Nuxt Security (Nuxt 3/4/5)
+# Nuxt Security
 
-## Workflow
+1. Private secrets stay in `runtimeConfig`, never `runtimeConfig.public` or client bundles.
+2. Use the app's existing header/CSP module (`nuxt-security` in FilaPass `fila/www`) instead of adding a second one.
+3. Cookies: HttpOnly, Secure in production, explicit SameSite.
+4. Validate and rate-limit mutating server routes. Bound body size.
+5. Redact tokens, cookies, KYC, payment, and personal data from logs.
+6. Scan for committed secrets before finishing config changes.
 
-1. Identifique threat model mínimo: SSR? cookies? endpoints em `server/api`? login? uploads?
-2. Garanta **segredos** em `runtimeConfig` privado e sem vazamento no client.
-3. Configure headers e CSP (preferencialmente via `nuxt-security`).
-4. Revise auth/session: **cookies HttpOnly**, `SameSite`, `Secure`, rotação/expiração e origin checks.
-5. Audite `server/api`: validação de entrada, rate limiting, tamanho de body, logs sem PII.
-6. Adicione gates: lint + typecheck + deps audit + checagem de headers em ambiente de preview.
+LGPD: collect the minimum, keep consent flows if the app already has them, and do not add trackers casually.
 
-## Defaults
-
-- Use `nuxt-security` para headers e CSP quando aplicável.
-- Tokens/sessões: **HTTP-only cookies**; evitar `localStorage`.
-- SSR safety: `useState` para state compartilhado; evitar estado global mutável em módulos.
-- Nunca confie em dados do client: valide no server (schema/guard) para qualquer mutação.
-
-## Mandatory Requirements
-
-- Remover/evitar `X-Powered-By` (quando possível).
-- CSP (nonce/hash quando SSR/SSG), `frame-ancestors`, `object-src 'none'`, `base-uri 'none'`.
-- CORS explícito (origens, métodos, headers) — negar por padrão.
-- Rate limit e limites de request (body size) em endpoints sensíveis.
-
-## Anti-patterns (não fazer)
-
-- Credenciais/tokens no `runtimeConfig.public`.
-- Endpoints em `server/api` que proxyam sem validação e sem limites.
-- Logar payloads com PII/tokens.
-
-## Reference
-
-Leia `reference.md` para uma checklist de auditoria e exemplos de configuração.
+Read `reference.md` for the audit checklist.

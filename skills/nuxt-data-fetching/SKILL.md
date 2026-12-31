@@ -1,33 +1,14 @@
 ---
 name: nuxt-data-fetching
-description: "Data fetching in Nuxt: useAsyncData, useFetch, stable keys, deduplication, transform, SSR caching. Trigger on data fetching."
-license: UNLICENSED
+description: Nuxt data fetching with useAsyncData, useFetch, stable keys, and SSR payload hygiene. Use when loading or mutating remote data in pages or composables.
 ---
 
-# Nuxt Data Fetching (Nuxt 3/4/5)
+# Nuxt Data Fetching
 
-## Workflow
+1. Prefer `useAsyncData` / `useFetch` for SSR data. Use `$fetch` for client-only actions.
+2. Use stable keys derived from route and filters.
+3. Handle pending, error, and empty states.
+4. Do not refetch the same payload in parent and child without a shared key.
+5. Keep secrets on the server. Browser calls go to same-origin BFF routes when required.
 
-1. Classifique o dado: público/privado, cacheável/não-cacheável, depende de cookie/session?
-2. Escolha caminho:
-   - Public + cacheável: `useAsyncData`/`useFetch` direto (ou server/api com cache)
-   - Precisa segredo/normalização: `server/api` como BFF + `useFetch` nele
-3. Defina `key` determinística (rota + params + filtros).
-4. Normalize resposta (transform/pick) e defina contrato (tipos).
-5. Modele estados: loading / success / empty / error.
-
-## Defaults
-
-- Prefira `useAsyncData` para SSR previsível e controle fino (`transform`, `pick`, `watch` explícito).
-- Evite refetch implícito; seja intencional com `watch` e chaves.
-- Erros: mapear para UI sem vazar detalhes; log server-side com correlação.
-
-## Anti-patterns
-
-- `await $fetch(...)` em muitos componentes (duplicação, difícil cachear).
-- “Key” instável (inclui objetos não serializáveis).
-- Expor tokens no client ao consumir APIs externas.
-
-## Reference
-
-Leia `reference.md`.
+Evenyx `www` and `produtor-www` talk to Laravel APIs through Nuxt server routes. MixPag `src/www` is Nuxt 3 with i18n.

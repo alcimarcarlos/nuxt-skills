@@ -1,30 +1,10 @@
 ---
 name: nuxt-i18n
-description: "Internationalization in Nuxt (@nuxtjs/i18n): localized routing, locale fallbacks, multilingual SEO. Trigger on multilingual apps."
-license: UNLICENSED
+description: Nuxt internationalization, locale routing, and translated UI copy. Use when the app already has i18n or the task adds locales.
 ---
 
 # Nuxt i18n
 
-## Workflow
+Use only when `@nuxtjs/i18n` or an existing locale layer is present. MixPag `src/www` uses i18n with English keys and PT-BR copy. Do not add i18n to an app that has no locale layer unless asked.
 
-1. Defina idiomas suportados e a estratégia de URL (prefixo por locale ou domínio).
-2. Defina fallback (ex: `pt-BR` -> `pt` -> `en`) e política para chaves faltantes.
-3. Padronize formatação: datas, moeda, números, pluralização.
-4. SEO: `hreflang`, canonical por locale, rotas indexáveis corretamente.
-5. Qualidade: auditoria de strings hardcoded e chaves órfãs.
-
-## Defaults
-
-- Strings em UI nunca hardcoded em componentes “core”.
-- Separar conteúdo “copy” (marketing) de strings de produto quando fizer sentido.
-- Testar layout com strings longas (alemão) e RTL (quando aplicável).
-
-## Anti-patterns
-
-- Montar frases concatenando tokens (quebra pluralização/ordem).
-- Não ter fallback definido e quebrar SSR.
-
-## Reference
-
-Leia `reference.md` para checklists copiáveis.
+Keep route locale prefixes consistent. Do not hardcode user-facing strings when the app already translates them.

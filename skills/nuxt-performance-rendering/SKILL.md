@@ -1,31 +1,14 @@
 ---
 name: nuxt-performance-rendering
-description: "Performance & rendering in Nuxt: routeRules, CDN caching, lazy hydration, payload optimization. Trigger on performance tuning."
-license: UNLICENSED
+description: Nuxt rendering performance, routeRules, payload size, and lazy loading. Use when improving SSR speed, bundle size, or cache behavior.
 ---
 
-# Nuxt Performance & Rendering (Nuxt 3/4/5)
+# Nuxt Performance
 
-## Workflow
+1. Measure the actual bottleneck: payload, waterfall, bundle, or image weight.
+2. Use `routeRules` for cacheable public pages. Do not cache authenticated panel HTML.
+3. Lazy-load heavy widgets (charts, seat maps) that are not needed for first paint.
+4. Keep `useAsyncData` payloads small. Do not ship unused API fields.
+5. Match the hosting mode: Node, Amplify adapter, or static generate.
 
-1. Identifique modo (SSR/SSG/híbrido) e gargalo (TTFB, LCP, JS, hidratação, API).
-2. Use `routeRules` para escolher estratégia por rota (prerender, SWR, cache headers).
-3. Minimize payload: `pick`/transform no server e no `useAsyncData`.
-4. Aplique lazy-loading: componentes `Lazy*`, split de páginas, adiar hidratação quando fizer sentido.
-5. Otimize imagens e fontes (compressão, tamanhos, preload seletivo).
-
-## Defaults
-
-- Prefira otimização de **arquitetura de dados** (cache + payload) antes de micro-otimizações reativas.
-- Use `routeRules` para **híbrido intencional** (não “SSR tudo” por padrão).
-- Evite “double fetch” e refetch desnecessário.
-
-## Anti-patterns
-
-- Enviar objetos gigantes para o client quando só precisa de 5 campos.
-- Hidratar widgets pesados “acima da dobra” sem necessidade.
-- Fazer fetch no `mounted()` quando `useAsyncData` resolve SSR e cache.
-
-## Reference
-
-Leia `reference.md` para checklist e padrões.
+`produtor-www` runs on Amplify with a Nitro preset. Preserve that preset when changing Nuxt config.

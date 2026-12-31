@@ -1,31 +1,14 @@
 ---
 name: nuxt-auth-session
-description: "Authentication & session in Nuxt: HttpOnly cookies, route middleware, CSRF, SSR isolation. Trigger on auth flows."
-license: UNLICENSED
+description: Nuxt session cookies, route middleware, CSRF, and SSR auth isolation. Use when changing login, session, or protected routes.
 ---
 
-# Nuxt Auth & Session
+# Nuxt Auth and Session
 
-## Workflow
+1. Detect the real session model. Evenyx producer panel uses a server session secret and BFF, not localStorage tokens.
+2. Prefer HttpOnly cookies. Do not store sensitive tokens in `localStorage`.
+3. Keep middleware cheap. Enforce authorization on the server/API, not only by hiding UI.
+4. Isolate per-request auth state. Do not reuse cookie-derived state across Nitro requests.
+5. Handle expiry and multi-tab logout when the app already does.
 
-1. Escolha modelo: sessão opaca (recomendado) vs JWT. Prefira sessão opaca + cookie HttpOnly.
-2. Defina endpoints internos em `server/api/auth/*` (login, logout, me, refresh).
-3. Padronize cookie: `HttpOnly`, `Secure` (prod), `SameSite`, `Path=/`, nome com `__Host-` quando possível.
-4. Proteja rotas com `route middleware` (client) + checagem server-side real (nunca confiar só no client).
-5. Defina expiração/rotação: curta no access, refresh com rotação e revogação.
-
-## Defaults
-
-- **Sem tokens no client**: nada de `localStorage`.
-- **Sessão opaca**: cookie referencia uma sessão armazenada no server (DB/Redis) ou backend dedicado.
-- **Origin checks** em mutações cookie-based (mitiga CSRF por navegadores modernos).
-
-## Anti-patterns
-
-- Guardar JWT long-lived no client.
-- “Auth só no middleware do client”.
-- Cookies sem `Secure`/`HttpOnly`/`SameSite` em produção.
-
-## Reference
-
-Leia `reference.md` para exemplos copiar-e-colar.
+Biometrics and secure device storage belong to the native producer app, not the Nuxt panel.

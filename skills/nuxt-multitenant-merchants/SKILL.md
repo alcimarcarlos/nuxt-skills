@@ -1,31 +1,13 @@
 ---
 name: nuxt-multitenant-merchants
-description: "Multi-tenant architecture in Nuxt: merchant context resolution, branded styling, isolated state. Trigger on multi-tenant apps."
-license: UNLICENSED
+description: Multi-tenant Nuxt context for merchants, promoters, and branded hosts. Use when resolving tenant, event, or workspace context in SSR.
 ---
 
-# Nuxt Multi-tenant Merchants
+# Nuxt Multi-Tenant Context
 
-## Workflow
+1. Resolve tenant/merchant/promoter on the server from host, session, or route. Do not trust client-only state.
+2. Scope every API call and cache key by that tenant.
+3. Keep branding data public-safe. Do not leak another tenant's config into the payload.
+4. MixPag uses workspace + merchant/partner isolation. Evenyx uses event/promoter context.
 
-1. Defina o identificador de tenant (host/subdomínio) e uma allowlist de tenants suportados.
-2. Separe **config pública** (brand/SEO) da **config secreta** (tokens).
-3. No server: resolver `MerchantContext` por request e anexar a `event.context`.
-4. No client: expor apenas `merchantPublic`.
-5. No BFF: cada endpoint usa `merchantSecret` apenas no server e só para recursos allowlisted.
-
-## Defaults
-
-- Tenant resolution: `getRequestURL(event).host` + parsing determinístico.
-- `MerchantContext` tipado (sem `any`).
-- Branding em `runtimeConfig.public.merchants` ok; segredos em env/private.
-
-## Anti-patterns
-
-- Repetir mapa de merchant no client com tokens.
-- Proxy catch-all com bearer token.
-- Tenant aceitando qualquer string sem validação.
-
-## Reference
-
-Leia `reference.md`.
+Fail closed when tenant resolution fails.

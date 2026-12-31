@@ -1,30 +1,13 @@
 ---
 name: nuxt-testing-quality
-description: "Testing quality in Nuxt: Vitest, @nuxt/test-utils, Playwright E2E, CI quality gates. Trigger when writing tests."
-license: UNLICENSED
+description: Nuxt and Vue test quality with Vitest, Nuxt test utils, and CI checks. Use when adding tests or finishing a frontend change.
 ---
 
-# Nuxt Testing & Quality
+# Nuxt Testing
 
-## Workflow
+1. Use the runner already in the app (`vitest`, `@nuxt/test-utils`).
+2. Test composables and server routes for logic. Keep page tests focused on states and contracts.
+3. Run `typecheck` and the existing test script. Add lint only if the project has it.
+4. Do not add Playwright or a new CI stack unless asked.
 
-1. Classifique risco e camada: composable puro, componente, página, server/api.
-2. Defina o tipo de teste mínimo que previne regressão (unit -> integration -> e2e).
-3. Para `server/api`: teste contrato (status, shape, validações, auth).
-4. Adicione gates: lint + typecheck + build + tests (onde aplicável).
-5. Garanta que erros não vazem detalhes sensíveis em SSR/server.
-
-## Defaults
-
-- Preferir testes de **contrato** para endpoints e **composables** para lógica.
-- Evitar testes frágeis acoplados a markup irrelevante.
-- Tipagem (TS) como primeira linha de defesa.
-
-## Anti-patterns
-
-- “E2E pra tudo” sem cobertura de unit/contract: lento e frágil.
-- Testes que dependem de rede real/credenciais reais por padrão.
-
-## Reference
-
-Leia `reference.md`.
+`produtor-www` Definition of Done includes `npm run typecheck`, `npm test`, and `npm run build`.

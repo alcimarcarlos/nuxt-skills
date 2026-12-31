@@ -1,31 +1,8 @@
 ---
 name: nuxt-ci-cd
-description: "Nuxt CI/CD pipelines: quality gates, typechecking, Vitest tests, secret scanning, preview builds. Trigger on CI workflows."
-license: UNLICENSED
+description: Nuxt CI quality gates for typecheck, tests, and builds. Use when changing pipelines or preview deploys.
 ---
 
-# Nuxt CI/CD
+# Nuxt CI
 
-## Workflow
-
-1. Defina gates mínimos: lint, typecheck, tests, build.
-2. Garanta caches: pnpm/yarn/npm cache + cache de build quando seguro.
-3. Segurança: audit de dependências, SAST básico, checagem de headers/CSP em preview.
-4. Ambientes: dev/staging/prod com secrets separados; configurar `runtimeConfig` por ambiente.
-5. Deploy: preview por PR + produção com tags/releases.
-
-## Defaults
-
-- Falhar o pipeline se `lint`, `typecheck` ou `build` falhar.
-- Rodar scans de dependências em PR e em schedule.
-- Nunca expor secrets em logs.
-
-## Anti-patterns
-
-- Deploy sem build verificado.
-- Mesmos secrets para staging e prod.
-- Sem preview deploy: bugs de SSR e headers passam.
-
-## Reference
-
-Leia `reference.md` para checklists copiáveis e exemplos de pipeline.
+Run the gates the project already has: typecheck, test, build. Do not add a new pipeline stack unless asked. Amplify apps should keep `amplify.yml` build commands aligned with local scripts.

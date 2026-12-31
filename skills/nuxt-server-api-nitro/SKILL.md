@@ -1,33 +1,20 @@
 ---
 name: nuxt-server-api-nitro
-description: "Nitro server/api routes in Nuxt: typed contracts, Zod validation, error handling, cookie session. Trigger on Nitro endpoints."
-license: UNLICENSED
+description: Nitro server routes, BFF proxies, validation, uploads, and safe error handling. Use when changing server/api, server/routes, or server middleware.
 ---
 
-# Nuxt Server API (Nitro)
+# Nuxt Server and BFF
 
-## Workflow
+1. Read existing `server/` routes and middleware before adding a proxy.
+2. Validate input. Do not forward raw bodies to Laravel without checks.
+3. Keep API origins and secrets in private runtimeConfig.
+4. Mask upstream errors. Log without tokens or PII.
+5. For uploads, enforce size/MIME and use presigned URLs when the project already stores files in S3/R2.
 
-1. Localize handlers em `server/api/**` e plugins em `server/plugins/**`.
-2. Defina contrato do endpoint (input/output) e valide input no server.
-3. Padronize respostas e erros (mapear erros internos para mensagens seguras).
-4. Proteja endpoints: auth (cookie), rate limit, limites de request.
-5. Integrações externas: timeouts, retries controlados, circuit breaker (quando necessário), logs com correlação.
+## Project notes
 
-## Defaults
+- `produtor-www`: browser talks only to same-origin `/promoter/*`. Fail if `NUXT_PUBLIC_API_ORIGIN` is missing. Simulator files stay in `server/assets/simulador/`.
+- Same-origin mutation checks must accept the public host behind CloudFront/Amplify, not only the internal host.
+- Avoid catch-all open proxies.
 
-- Sempre validar entrada (params, query, body).
-- Nunca repassar erro cru de upstream para o client.
-- Segredos apenas via `runtimeConfig` privado.
-- Para auth cookie-based: confirmar origem (Origin/Referer) quando aplicável.
-- Nuxt 5 (Nitro v3): prefira imports explícitos de utilitários H3 quando seu projeto desabilitar auto-imports.
-
-## Anti-patterns
-
-- Proxy cego para upstream (vira “open proxy” ou vaza headers/segredos).
-- `console.log` com tokens/PII.
-- Sem timeout em chamadas externas.
-
-## Reference
-
-Leia `reference.md` para checklist e padrões.
+Read `reference.md` for handler examples.
